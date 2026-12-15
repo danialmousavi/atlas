@@ -21,6 +21,7 @@ export interface UserPolicy {
   insuranceType: string;
   orderNumber: string;
   vehicleName: string;
+  subjectLabel?: string;
   insurerName: string;
   expiryDate: string;
   status: PolicyStatus;

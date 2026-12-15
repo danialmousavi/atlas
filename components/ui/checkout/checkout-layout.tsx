@@ -7,7 +7,7 @@ import styles from "./checkout.module.css";
 interface CheckoutLayoutProps {
   steps: readonly { label: string; icon?: string }[];
   currentStep: number;
-  sidebar: ReactNode;
+  sidebar?: ReactNode;
   children: ReactNode;
   reverse?: boolean;
   selectIcon?: string;
@@ -49,11 +49,13 @@ export function CheckoutLayout({
           ))}
         </ol>
       </nav>
-      <div className={styles.layout} data-reverse={reverse}>
+      <div className={styles.layout} data-reverse={reverse} data-centered={!sidebar}>
         <div className={styles.main}>{children}</div>
-        <aside className={styles.sidebar} aria-label="خلاصه خرید">
-          {sidebar}
-        </aside>
+        {sidebar && (
+          <aside className={styles.sidebar} aria-label="خلاصه خرید">
+            {sidebar}
+          </aside>
+        )}
       </div>
     </Container>
   );

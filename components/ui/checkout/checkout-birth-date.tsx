@@ -50,23 +50,27 @@ const gregorianMonths = [
 export function CheckoutBirthDate({
   value,
   onChange,
+  calendar,
+  numericMonth,
 }: {
   value: BirthDates;
   onChange: (value: BirthDates) => void;
+  calendar?: Calendar;
+  numericMonth?: boolean;
 }) {
-  return (
-    <div className={styles.dates}>
-      {calendars.map(({ id, label }) => (
-        <DateGroup
-          key={id}
-          calendar={id}
-          label={label}
-          value={value[id]}
-          onChange={(date) => onChange(updateBirthDate(id, date))}
-        />
-      ))}
-    </div>
-  );
+  const groups = calendars
+    .filter(({ id }) => !calendar || id === calendar)
+    .map(({ id, label }) => (
+      <DateGroup
+        key={id}
+        calendar={id}
+        label={label}
+        numericMonth={numericMonth}
+        value={value[id]}
+        onChange={(date) => onChange(updateBirthDate(id, date))}
+      />
+    ));
+  return calendar ? groups[0] : <div className={styles.dates}>{groups}</div>;
 }
 
 /** Build the selectable date parts for one calendar. */
@@ -75,11 +79,13 @@ function DateGroup({
   label,
   value,
   onChange,
+  numericMonth,
 }: {
   calendar: Calendar;
   label: string;
   value: BirthDates[Calendar];
   onChange: (value: BirthDates[Calendar]) => void;
+  numericMonth?: boolean;
 }) {
   const today = todayIn(calendar);
   const months = calendar === "jalali" ? jalaliMonths : gregorianMonths;
@@ -90,7 +96,10 @@ function DateGroup({
       value: index + 1,
       label: formatNumber(index + 1),
     })),
-    month: months.slice(0, monthCount).map((month, index) => ({ value: index + 1, label: month })),
+    month: months.slice(0, monthCount).map((month, index) => ({
+      value: index + 1,
+      label: numericMonth ? formatNumber(index + 1).padStart(2, "۰") : month,
+    })),
     year: Array.from({ length: today.year - firstYear + 1 }, (_, index) => ({
       value: today.year - index,
       label: formatNumber(today.year - index),

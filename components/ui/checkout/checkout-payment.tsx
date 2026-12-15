@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { AssetImage } from "@/components/ui/asset-image";
 import { IconBox } from "@/components/ui/icon-box";
@@ -19,6 +19,8 @@ interface CheckoutPaymentProps {
   resolveDiscount: (code: string, price: number) => number;
   onBack: () => void;
   onConfirm: () => void;
+  submitLabel?: string;
+  note?: ReactNode;
 }
 
 /** Display the payment method, discount field and calculated totals for any product. */
@@ -32,9 +34,13 @@ export function CheckoutPayment({
   resolveDiscount,
   onBack,
   onConfirm,
+  submitLabel,
+  note = "پرداخت این مرحله برای دمو شبیه‌سازی می‌شود.",
 }: CheckoutPaymentProps) {
+  const feedbackId = useId();
   const [draft, setDraft] = useState(discountCode);
-  const [feedback, setFeedback] = useState("");
+  const [invalidCode, setInvalidCode] = useState(false);
+  const applied = discountCode !== "" && draft === discountCode;
   const discount = Math.min(price, Math.max(0, resolveDiscount(discountCode, price)));
   const payable = price - discount;
   const amount = (value: number) => `${formatNumber(value)} ${unit}`;
@@ -44,7 +50,8 @@ export function CheckoutPayment({
     const code = draft.trim();
     const valid = resolveDiscount(code, price) > 0;
     onDiscountCodeChange(valid ? code : "");
-    setFeedback(valid ? "کد تخفیف اعمال شد." : "کد تخفیف معتبر نیست.");
+    if (valid) setDraft(code);
+    setInvalidCode(!valid);
   }
 
   return (
@@ -87,20 +94,28 @@ export function CheckoutPayment({
               placeholder="کد تخفیف"
               value={draft}
               dir="ltr"
+              aria-invalid={invalidCode}
+              aria-describedby={applied || invalidCode ? feedbackId : undefined}
+              data-applied={applied}
               onChange={(event) => {
                 setDraft(event.target.value);
-                setFeedback("");
+                setInvalidCode(false);
               }}
             />
-            <Button type="submit" variant="outline" size="sm" disabled={!draft.trim()}>
+            <Button type="submit" variant="outline" size="sm" disabled={!draft.trim() || applied}>
               تأیید
             </Button>
           </form>
         }
       >
-        {feedback && (
-          <p role="status" className={styles.muted}>
-            {feedback}
+        {(applied || invalidCode) && (
+          <p
+            id={feedbackId}
+            role="status"
+            className={styles.discountFeedback}
+            data-applied={applied}
+          >
+            {applied ? "✓ کد تخفیف اعمال شد" : "کد تخفیف معتبر نمی‌باشد."}
           </p>
         )}
       </CheckoutPanel>
@@ -121,7 +136,8 @@ export function CheckoutPayment({
         form={form}
         onBack={onBack}
         backIcon={icons?.back}
-        note="پرداخت این مرحله برای دمو شبیه‌سازی می‌شود."
+        note={note}
+        submitLabel={submitLabel}
       />
     </div>
   );

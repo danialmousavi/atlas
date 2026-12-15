@@ -35,8 +35,11 @@ export function PriceListOfferCard({
               {offer.badges.map((item) => {
                 const badge = typeof item === "string" ? { label: item } : item;
                 return (
-                  <Badge key={badge.label} className={styles.badge}>
-                    {badge.icon && <AssetImage src={badge.icon} alt="" width={16} height={16} />}
+                  <Badge
+                    key={badge.label}
+                    className={styles.badge}
+                    icon={badge.icon && <AssetImage src={badge.icon} alt="" width={16} height={16} />}
+                  >
                     {badge.label}
                   </Badge>
                 );
@@ -46,7 +49,10 @@ export function PriceListOfferCard({
           <dl className={styles.facts}>
             {offer.facts.map(({ label, value, valueLogo, icon }) => (
               <div key={label}>
-                <dt>{icon && <AssetImage src={icon} alt="" width={16} height={16} />}{label}</dt>
+                <dt>
+                  {icon && <AssetImage src={icon} alt="" width={16} height={16} />}
+                  {label}
+                </dt>
                 <dd>
                   <bdi>{value}</bdi>
                   {valueLogo && <AssetImage {...valueLogo} alt="" />}

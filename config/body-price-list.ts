@@ -34,6 +34,7 @@ export function getDemoBodyOffers(marketPrice: number, accessoriesPrice: number)
     const amount = (marketPrice + accessoriesPrice) * (0.00053 + index * 0.000025);
     return {
       id: `body-demo-${index + 1}`,
+      orderHref: `/body-insurance/checkout?offer=body-demo-${index + 1}`,
       provider: provider.label,
       logo: insurancePartnerLogos.find(({ id }) => id === provider.id)?.src,
       price: Math.max(1_000, Math.round(amount / 1_000) * 1_000),
@@ -45,12 +46,12 @@ export function getDemoBodyOffers(marketPrice: number, accessoriesPrice: number)
         {
           label: "تعهد در پرداخت",
           value: `${formatNumber(provider.rating)} از ۵`,
-          icon: "/icons/body-icons/security-check.svg",
+          icon: "/icons/body-icons/elements%20(8).svg",
         },
         {
           label: "تعداد شعب",
           value: formatNumber(provider.branches),
-          icon: "/icons/body-icons/elements%20(8).svg",
+          icon: "/icons/body-icons/elements%20(7).svg",
         },
       ],
       attributes: { provider: provider.id, coverages: coverages.map(({ id }) => id) },

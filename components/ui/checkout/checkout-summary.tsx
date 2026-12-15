@@ -36,12 +36,14 @@ export function CheckoutSummary({
   items,
   details,
   detailsIcon,
+  preview,
 }: {
   provider: string;
   logo?: string;
   items: readonly CheckoutItem[];
   details?: readonly CheckoutItem[];
   detailsIcon?: string;
+  preview?: ReactNode;
 }) {
   return (
     <CheckoutPanel className={styles.summary}>
@@ -53,6 +55,7 @@ export function CheckoutSummary({
         )}
         <strong>{provider}</strong>
       </div>
+      {preview && <div className={styles.summaryPreview}>{preview}</div>}
       <CheckoutItems items={items} />
       {details?.length ? (
         <details className={styles.details}>

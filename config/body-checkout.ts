@@ -1,0 +1,41 @@
+import { travelAssets } from "./travel-assets";
+
+export const bodyCheckoutSteps = [
+  { label: "تکمیل اطلاعات", icon: travelAssets.checkout.identity },
+  { label: "نحوه دریافت", icon: travelAssets.checkout.delivery },
+  { label: "بررسی و پرداخت", icon: travelAssets.checkout.payment },
+];
+
+export const provinceOptions = [
+  "آذربایجان شرقی",
+  "آذربایجان غربی",
+  "اردبیل",
+  "اصفهان",
+  "البرز",
+  "ایلام",
+  "بوشهر",
+  "تهران",
+  "چهارمحال و بختیاری",
+  "خراسان جنوبی",
+  "خراسان رضوی",
+  "خراسان شمالی",
+  "خوزستان",
+  "زنجان",
+  "سمنان",
+  "سیستان و بلوچستان",
+  "فارس",
+  "قزوین",
+  "قم",
+  "کردستان",
+  "کرمان",
+  "کرمانشاه",
+  "کهگیلویه و بویراحمد",
+  "گلستان",
+  "گیلان",
+  "لرستان",
+  "مازندران",
+  "مرکزی",
+  "هرمزگان",
+  "همدان",
+  "یزد",
+].map((name) => ({ value: name, label: name }));

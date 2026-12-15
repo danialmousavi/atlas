@@ -10,6 +10,7 @@ import {
 import { CheckoutLayout } from "@/components/ui/checkout/checkout-layout";
 import { CheckoutPanel } from "@/components/ui/checkout/checkout-panel";
 import { CheckoutPayment } from "@/components/ui/checkout/checkout-payment";
+import { useDemoPolicyPurchase } from "@/components/ui/checkout/use-demo-policy-purchase";
 import { CheckoutItems, CheckoutSummary } from "@/components/ui/checkout/checkout-summary";
 import { formatNumber } from "@/components/ui/price-list/price-list-format";
 import type { PriceListOffer } from "@/components/ui/price-list/price-list-types";
@@ -54,6 +55,7 @@ export function TravelCheckout({
     email: "",
   });
   const [discountCode, setDiscountCode] = useState("");
+  const savePolicy = useDemoPolicyPurchase();
 
   const duration = travelDurations.find(({ id }) => id === quote.duration)?.label ?? "";
   const limit = offer.attributes.limit;
@@ -161,7 +163,15 @@ export function TravelCheckout({
             onDiscountCodeChange={setDiscountCode}
             resolveDiscount={travelDemoDiscount}
             onBack={() => navigate(1)}
-            onConfirm={() => navigate(3)}
+            onConfirm={() => {
+              savePolicy({
+                insuranceType: "بیمه مسافرتی",
+                insurerName: offer.provider,
+                vehicleName: quote.countries.join("، "),
+                subjectLabel: "مقصد",
+              });
+              navigate(3);
+            }}
           />
         </>
       )}
@@ -170,6 +180,9 @@ export function TravelCheckout({
           <p role="status" className={styles.completion}>
             پرداخت و صدور بیمه‌نامه در دمو شبیه‌سازی می‌شوند.
           </p>
+          <Button href="/user-dashboard/policies" size="sm">
+            بیمه‌های من
+          </Button>
           <Button href={resultsHref} size="sm" variant="outline">
             بازگشت به لیست قیمت
           </Button>

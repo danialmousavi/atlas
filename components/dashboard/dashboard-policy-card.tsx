@@ -13,7 +13,7 @@ const labels = {
 export function DashboardPolicyCard({ policy }: { policy: UserPolicy }) {
   const values = [
     [labels.orderNumber, policy.orderNumber],
-    [labels.vehicleName, policy.vehicleName],
+    [policy.subjectLabel ?? labels.vehicleName, policy.vehicleName],
     [labels.insurerName, policy.insurerName],
     [labels.expiryDate, policy.expiryDate],
   ] as const;
