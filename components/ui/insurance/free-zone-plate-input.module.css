@@ -1,0 +1,118 @@
+.container {
+  container-type: inline-size;
+  width: min(100%, 280px);
+  margin: 10px auto 0;
+}
+.plate {
+  display: grid;
+  grid-template-columns: 18.5% minmax(0, 1fr) 27%;
+  width: 100%;
+  aspect-ratio: 2.8 / 1;
+  overflow: hidden;
+  border: 3px solid #575757;
+  border-radius: 18px;
+  background: #ffdc12;
+  color: #111;
+}
+.plate[data-invalid] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
+}
+.plate[data-appearance="white"] {
+  border-color: var(--border);
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+.iran {
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.center {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  padding: 5px 3px;
+}
+.mainInput,
+.mainMirror,
+.regionInput {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #131313;
+  font-family: var(--font-persian);
+  font-weight: 700;
+  text-align: center;
+}
+.mainInput {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: #bda100;
+  font-size: 10cqw;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  direction: ltr;
+}
+.mainInput::placeholder {
+  color: #d4b400;
+  opacity: 1;
+}
+.plate[data-appearance="white"] .mainInput {
+  color: var(--foreground);
+}
+.plate[data-appearance="white"] .mainInput::placeholder {
+  color: var(--divider);
+}
+.mainInput:focus-visible,
+.regionInput:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: -2px;
+}
+.mainMirror {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #bda100;
+  font-size: 10cqw;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  direction: ltr;
+}
+.region {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  margin-block: 8px;
+  border-left: 3px solid #cbaa13;
+}
+.plate[data-appearance="white"] .region {
+  border-left-color: var(--border);
+}
+.regionInput {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: 10cqw;
+  line-height: 1;
+  direction: ltr;
+}
+.regionInput::placeholder {
+  color: #111;
+  opacity: 1;
+}
+.plate[data-appearance="white"] .regionInput::placeholder {
+  color: var(--divider);
+}
+.mainMirror,
+.regionMirror {
+  font-family: Arial, sans-serif;
+  direction: ltr;
+}
+.regionMirror {
+  display: grid;
+  place-items: center;
+}

@@ -1,0 +1,128 @@
+.viewport {
+  --logo-width: 104px;
+  --logo-gap: 40px;
+  position: relative;
+  max-width: 1280px;
+  margin-inline: auto;
+  overflow: hidden;
+  direction: ltr;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 48s) linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--logo-gap);
+  margin: 0;
+  padding: 0 var(--logo-gap) 0 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: 0 0 var(--logo-width);
+  width: var(--logo-width);
+  height: 96px;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.22;
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(50% - 80px),
+    #000 calc(50% - 32px),
+    #000 calc(50% + 32px),
+    transparent calc(50% + 80px)
+  );
+}
+
+.spotlight .logo {
+  filter: none;
+  opacity: 1;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 639px) {
+  .viewport {
+    --logo-width: 80px;
+    --logo-gap: 24px;
+  }
+  .item {
+    height: 80px;
+  }
+  .logo {
+    width: 64px;
+    height: 64px;
+  }
+  .spotlight {
+    mask-image: linear-gradient(
+      to right,
+      transparent calc(50% - 56px),
+      #000 calc(50% - 20px),
+      #000 calc(50% + 20px),
+      transparent calc(50% + 56px)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow: visible;
+    mask-image: none;
+  }
+  .track {
+    display: block;
+    width: 100%;
+    animation: none;
+  }
+  .group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 16px;
+    padding: 0;
+  }
+  .group + .group,
+  .item[data-marquee-repeated],
+  .spotlight {
+    display: none;
+  }
+  .item {
+    width: 100%;
+  }
+  .logo {
+    filter: none;
+    opacity: 1;
+  }
+}

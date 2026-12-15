@@ -1,0 +1,123 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--header-height));
+  overflow: hidden;
+}
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.65fr);
+  align-items: center;
+  gap: clamp(48px, 8vw, 132px);
+  padding-block: calc(var(--header-height) + clamp(64px, 8vh, 88px)) clamp(48px, 7vh, 80px);
+}
+.content {
+  min-width: 0;
+  text-align: start;
+}
+.lead {
+  margin-top: 30px;
+  font-family: var(--font-modam), var(--font-persian);
+  color: var(--text-heading);
+  font-size: clamp(22px, 2.15vw, 32px);
+  font-weight: 700;
+  line-height: 1.9;
+}
+.content h1 {
+  max-width: 780px;
+  font-family: var(--font-modam), var(--font-persian);
+  color: var(--foreground);
+  font-size: clamp(27px, 2.75vw, 42px);
+  font-weight: 800;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+.description {
+  max-width: 720px;
+  margin-top: 22px;
+  color: var(--text-muted);
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 2;
+}
+.features {
+  display: grid;
+  width: fit-content;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--foreground);
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 500;
+  line-height: 1.8;
+}
+.features svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.formColumn {
+  min-width: 0;
+}
+.quoteCard {
+  width: 100%;
+  min-height: auto;
+  padding: 24px;
+  border-radius: 28px;
+  box-shadow: 0 16px 50px rgb(var(--shadow-rgb) / 3%);
+}
+@media (max-width: 1023px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-block: calc(var(--header-height) + 40px) 72px;
+  }
+  .content {
+    text-align: center;
+  }
+  .content h1,
+  .description {
+    margin-inline: auto;
+  }
+  .features {
+    margin-inline: auto;
+    text-align: start;
+  }
+  .formColumn {
+    width: min(100%, 480px);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 639px) {
+  .inner {
+    gap: 32px;
+    padding-block: calc(var(--header-height) + 28px) 52px;
+  }
+  .lead {
+    margin-top: 20px;
+    font-size: 21px;
+  }
+  .content h1 {
+    font-size: clamp(25px, 7.5vw, 32px);
+  }
+  .description {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .features {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .features li {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .quoteCard {
+    padding: 18px;
+    border-radius: 24px;
+  }
+}

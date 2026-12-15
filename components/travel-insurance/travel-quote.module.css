@@ -1,0 +1,227 @@
+.fields {
+  display: grid;
+  gap: clamp(14px, 2vw, 16px);
+}
+
+.fields fieldset {
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin-block-end: 8px;
+  line-height: 1.7;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.86em;
+}
+
+.destination {
+  position: relative;
+}
+
+.destinationControl,
+.counters,
+.select {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+
+.destinationControl {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  padding-inline: 8px;
+}
+
+.destinationControl[data-open="true"] {
+  border-color: var(--accent);
+}
+
+.emptyTrigger,
+.controlIcon,
+.counterActions button,
+.more {
+  cursor: pointer;
+}
+
+.emptyTrigger {
+  display: flex;
+  min-height: 46px;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 8px;
+  color: var(--text-muted);
+}
+
+.controlIcon {
+  display: grid;
+  min-width: 32px;
+  min-height: 40px;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.chevron {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-block-start: -4px;
+  transform: rotate(45deg);
+  border-right: 1px solid var(--text-muted);
+  border-bottom: 1px solid var(--text-muted);
+}
+
+[data-open="true"] > .chevron {
+  margin-block-start: 4px;
+  transform: rotate(225deg);
+}
+
+.chips {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+}
+
+.chip {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 26px;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 7px;
+  border: 1px solid #a6e9e9;
+  border-radius: 8px;
+  background: #eaf9fa;
+  color: var(--accent-text);
+  font-size: 11px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.chip span {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.more {
+  min-height: 26px;
+  padding-inline: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.options {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  max-height: min(278px, 55dvh);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 16px 30px rgb(0 0 0 / 10%);
+  scrollbar-color: #dedede #f8f8f8;
+  scrollbar-width: thin;
+}
+
+.option {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--surface-muted);
+}
+
+.option input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-strong);
+}
+
+.counters {
+  padding: 10px 12px;
+}
+
+.counter {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.counterActions {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(3, minmax(24px, auto));
+  align-items: center;
+  justify-items: center;
+}
+
+.counterActions button {
+  display: grid;
+  width: 30px;
+  height: 36px;
+  place-items: center;
+  color: var(--accent-text);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.minusIcon {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("/icons/travel-icons/minus-sign.svg") center / contain no-repeat;
+}
+
+.counterActions button:disabled {
+  color: var(--divider);
+  cursor: default;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.selectWrap .chevron {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 18px;
+  pointer-events: none;
+}
+
+.select {
+  width: 100%;
+  min-height: 48px;
+  appearance: none;
+  padding-inline: 16px 36px;
+  cursor: pointer;
+}
+
+.select:invalid {
+  color: var(--text-muted);
+}
+
+.select option {
+  color: var(--foreground);
+}

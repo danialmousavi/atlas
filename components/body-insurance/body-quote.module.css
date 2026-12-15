@@ -1,0 +1,185 @@
+.quoteSpace {
+  min-height: 704px;
+}
+
+.fields {
+  display: grid;
+  gap: clamp(16px, 2.2vw, 22px);
+}
+
+.previousHint {
+  margin-top: 12px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.noClaimDiscount {
+  margin-top: 10px;
+  line-height: 1.75;
+}
+
+.noClaimDiscount select:invalid {
+  color: var(--text-muted);
+}
+
+.vehicleValue {
+  display: grid;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.valueSuggestions,
+.accessories {
+  display: grid;
+  gap: 12px;
+}
+
+.accessories {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: clamp(20px, 3vw, 32px);
+}
+
+.accessoriesToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.valueNote {
+  padding: clamp(14px, 2vw, 16px);
+  border-radius: 16px;
+  background: var(--surface-muted);
+  line-height: 1.8;
+}
+
+.valueNote p {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+.twoFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+}
+
+.plateWrap {
+  min-width: 0;
+}
+
+.plateWrap fieldset {
+  min-width: 0;
+}
+
+.plateWrap:not([data-preview="true"]) .nationalPlate {
+  min-height: 64px;
+  border-color: #ccc;
+  background: #f7f8f8;
+}
+
+.plateWrap:not([data-preview="true"]) input::placeholder {
+  color: #777;
+}
+
+.plateWrap[data-preview="true"] {
+  width: min(100%, 314px);
+  margin-inline: auto;
+}
+
+.plateWrap[data-preview="true"] select + svg {
+  display: none;
+}
+
+.plateWrap[data-preview="true"] fieldset {
+  opacity: 0.72;
+}
+
+.history,
+.loading {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: clamp(16px, 2.2vw, 24px);
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+.insurer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.insurer img {
+  height: 32px;
+  object-fit: contain;
+}
+
+.historyDates,
+.discounts {
+  width: min(100%, 314px);
+}
+
+.historyDates {
+  display: grid;
+  gap: 10px;
+}
+
+.historyDates div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.historyDates dt {
+  color: var(--text-muted);
+}
+
+.discounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.discounts span {
+  display: grid;
+  min-height: 46px;
+  place-items: center;
+  padding: 6px;
+  border-radius: 12px;
+  background: #f0f0f0;
+  font-size: clamp(11px, 1vw, 13px);
+  text-align: center;
+}
+
+.loading {
+  min-height: 110px;
+  align-content: center;
+  text-align: center;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--border);
+  border-inline-start-color: var(--accent);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 800ms linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 639px) {
+  .quoteSpace {
+    min-height: 0;
+  }
+}

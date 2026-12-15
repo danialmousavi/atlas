@@ -1,0 +1,473 @@
+.page {
+  --foreground: #1b1b1b;
+  --text-muted: #767676;
+  --border: #e2e2e2;
+  --surface-muted: #f8f8f8;
+  --accent-text: #00b2a9;
+  --price-action: #00a098;
+  --price-badge: #ebfaff;
+  width: min(1200px, 100% - clamp(32px, 8vw, 100px));
+  padding: clamp(24px, 4vw, 29px) 0 clamp(80px, 15vw, 180px);
+  color: var(--foreground);
+  font-size: clamp(13px, 1.15vw, 14px);
+}
+
+.page h1 {
+  margin-bottom: clamp(16px, 2vw, 24px);
+  font-size: clamp(21px, 2.3vw, 26px);
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.sidebar {
+  display: grid;
+  gap: 14px;
+}
+
+.results {
+  min-width: 0;
+}
+
+.summary,
+.filters {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 23px);
+  border: 1px solid var(--border);
+  border-radius: clamp(20px, 2.5vw, 32px);
+  background: var(--surface);
+}
+
+.summary dl {
+  display: grid;
+  gap: 14px;
+}
+
+.summary dl div,
+.filterHeader,
+.toolbar,
+.offerPrice > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.summary dt {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.summary dd {
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.edit {
+  display: block;
+  width: fit-content;
+  margin-block-start: 22px;
+  margin-inline-start: auto;
+  color: var(--accent-text);
+}
+
+.edit:hover,
+.detailActions button:hover,
+.reset:enabled:hover {
+  text-decoration: underline;
+}
+
+.filterHeader {
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reset {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 6px;
+  color: #ff3333;
+  cursor: pointer;
+}
+
+.reset:disabled {
+  cursor: default;
+}
+
+.filterGroup {
+  margin-top: 10px;
+  padding-inline: 16px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--surface-muted);
+}
+
+.filterGroup summary {
+  display: flex;
+  min-height: 55px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.filterGroup summary::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  width: 7px;
+  height: 7px;
+  margin-block-start: -4px;
+  transform: rotate(45deg);
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+.filterGroup[open] .chevron {
+  margin-block-start: 4px;
+  transform: rotate(225deg);
+}
+
+.filterBody {
+  padding-block: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.filterOption {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.filterOption input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--filter-selected-color, var(--accent-strong));
+}
+
+.facts dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badges .badge img,
+.facts dt img {
+  flex: none;
+  object-fit: contain;
+}
+
+.range {
+  display: grid;
+  gap: 5px;
+  padding-block: 6px 3px;
+  text-align: center;
+}
+
+.rangeControl {
+  position: relative;
+  display: grid;
+  align-items: center;
+  --thumb-width: 16px;
+}
+
+.rangeTrack {
+  position: absolute;
+  inset-inline: calc(var(--thumb-width) / 2);
+  height: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #efefef;
+  pointer-events: none;
+}
+
+.rangeTrack::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--range-fill);
+  background: repeating-linear-gradient(45deg, #00a098 0 4px, #00b2a9 4px 8px);
+  content: "";
+}
+
+.rangeTrack::after {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 0;
+  width: 5px;
+  border-radius: 2px;
+  background: #d9d9d9;
+  content: "";
+}
+
+.range input {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range input::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+.range input::-moz-range-track {
+  background: transparent;
+}
+
+.range input::-webkit-slider-thumb {
+  width: var(--thumb-width);
+  height: 32px;
+  appearance: none;
+  border: 4px solid white;
+  border-radius: 6px;
+  background: var(--price-action);
+  box-shadow: 0 1px 9px rgb(0 0 0 / 12%);
+}
+
+.range input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb-width);
+  height: 32px;
+  border: 4px solid white;
+  border-radius: 6px;
+  background: var(--price-action);
+  box-shadow: 0 1px 9px rgb(0 0 0 / 12%);
+}
+
+.toolbar {
+  min-height: 30px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block-end: 10px;
+  color: var(--text-muted);
+  scroll-margin-top: 16px;
+}
+
+.toolbar strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort select {
+  min-height: 32px;
+  max-width: 100%;
+  padding-inline: 4px;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.offers {
+  display: grid;
+  gap: 12px;
+}
+
+.offer {
+  min-width: 0;
+  border-radius: 28px;
+  background: var(--surface-muted);
+}
+
+.offerMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(155px, 19.5vw, 230px);
+  gap: clamp(12px, 2vw, 24px);
+  min-height: 181px;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: clamp(20px, 2.5vw, 32px);
+  background: var(--surface);
+}
+
+.offerHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.offerHeading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.providerLogo {
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badges .badge {
+  flex-wrap: nowrap;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--price-badge);
+  color: var(--accent-text);
+  font-size: 12px;
+}
+
+.badges .badge > span {
+  white-space: nowrap;
+}
+
+.facts {
+  display: grid;
+  gap: 11px;
+  margin-top: 14px;
+}
+
+.facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.facts dt,
+.offerPrice > div {
+  color: var(--text-muted);
+}
+
+.offerPrice {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding-inline-start: clamp(12px, 2vw, 24px);
+  border-inline-start: 1px solid var(--border);
+}
+
+.offerPrice strong {
+  color: var(--foreground);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.offerPrice .order {
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--price-action);
+  box-shadow: none;
+  color: white;
+}
+
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0 clamp(16px, 2vw, 24px);
+}
+
+.detailActions button {
+  min-height: 44px;
+  color: var(--accent-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.detailItems {
+  padding: 0 42px 16px 16px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  list-style: disc;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.pagination button {
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  font-size: 24px;
+}
+
+.empty {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.orderDialog {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.orderDialog h2 {
+  font-weight: 700;
+}
+
+.page :is(select, summary, input, button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .sidebar,
+  .offerMain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offerPrice {
+    gap: 10px;
+    padding-block-start: 12px;
+    padding-inline-start: 0;
+    border-block-start: 1px solid var(--border);
+    border-inline-start: 0;
+  }
+}

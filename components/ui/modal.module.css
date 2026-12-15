@@ -1,0 +1,27 @@
+.dialog {
+  --dialog-gutter: clamp(0.75rem, 3vmin, 1rem);
+
+  position: fixed;
+  inset: 0;
+  width: min(var(--modal-width, 32.75rem), calc(100% - 2 * var(--dialog-gutter)));
+  max-height: calc(100dvh - 2 * var(--dialog-gutter));
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--modal-radius, clamp(1.25rem, 5vmin, 2rem));
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 26%);
+}
+
+.content {
+  padding: var(--modal-padding, clamp(1rem, 5vmin, 2rem));
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}

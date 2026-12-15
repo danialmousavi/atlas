@@ -1,0 +1,41 @@
+﻿<svg width="131" height="137" viewBox="0 0 131 137" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+.signal-dot { animation: signal-pulse 3.6s ease-in-out infinite; }
+.signal-dot-orange { animation-delay: -1.2s; }
+.signal-dot-top { animation-delay: -2.4s; }
+@keyframes signal-pulse {
+  0%, 20%, 100% { opacity: .15; }
+  40%, 65% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-dot { animation: none; opacity: 1; }
+}
+</style>
+<circle cx="83" cy="116" r="4" fill="#EFEFEF"/>
+<circle cx="67" cy="116" r="4" fill="#EFEFEF"/>
+<circle cx="51" cy="116" r="4" fill="#EFEFEF"/>
+<circle cx="35" cy="116" r="4" fill="#EFEFEF"/>
+<circle cx="35" cy="100" r="4" fill="#EFEFEF"/>
+<circle cx="51" cy="100" r="4" fill="#EFEFEF"/>
+<circle cx="67" cy="100" r="4" fill="#EFEFEF"/>
+<circle cx="83" cy="100" r="4" fill="#EFEFEF"/>
+<circle cx="83" cy="84" r="4" fill="#EFEFEF"/>
+<circle cx="67" cy="84" r="4" fill="#EFEFEF"/>
+<circle cx="51" cy="84" r="4" fill="#EFEFEF"/>
+<circle class="signal-dot" cx="35" cy="84" r="4" fill="#00B2A9"/>
+<circle cx="35" cy="68" r="4" fill="#EFEFEF"/>
+<circle cx="51" cy="68" r="4" fill="#EFEFEF"/>
+<circle class="signal-dot signal-dot-orange" cx="67" cy="68" r="4" fill="#00B2A9"/>
+<circle cx="83" cy="68" r="4" fill="#EFEFEF"/>
+<circle cx="83" cy="52" r="4" fill="#EFEFEF"/>
+<circle cx="67" cy="52" r="4" fill="#EFEFEF"/>
+<circle cx="51" cy="52" r="4" fill="#EFEFEF"/>
+<circle class="signal-dot signal-dot-top" cx="35" cy="52" r="4" fill="#00B2A9"/>
+<ellipse cx="65.5" cy="68.5" rx="65.5" ry="68.5" fill="url(#paint0_linear_457_1993)"/>
+<defs>
+<linearGradient id="paint0_linear_457_1993" x1="13.7895" y1="13.2193" x2="136.299" y2="131.512" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.632705" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

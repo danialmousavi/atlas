@@ -1,0 +1,12 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding-block: 40px 56px;
+  text-align: center;
+}
+
+@media (max-width: 639px) {
+  .section {
+    padding-block: 32px 40px;
+  }
+}

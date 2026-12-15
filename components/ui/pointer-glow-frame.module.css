@@ -1,0 +1,57 @@
+.frame {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--pointer-glow-radius, 24px);
+}
+
+.halo,
+.rim {
+  position: absolute;
+  border-radius: inherit;
+  background: conic-gradient(
+    from calc(var(--pointer-glow-angle, 0deg) - 55deg),
+    transparent 0deg,
+    rgb(var(--accent-rgb) / 18%) 15deg,
+    var(--accent) 45deg,
+    var(--hero-glow) 65deg,
+    rgb(var(--accent-rgb) / 18%) 95deg,
+    transparent 110deg 360deg
+  );
+  opacity: 0;
+  transition: opacity 350ms ease;
+  pointer-events: none;
+}
+
+.halo {
+  z-index: -1;
+  inset: -14px;
+  filter: blur(20px);
+}
+
+.rim {
+  z-index: 2;
+  inset: -1px;
+  padding: 2px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.frame[data-glow-active="true"] .halo {
+  opacity: 0.85;
+}
+.frame[data-glow-active="true"] .rim {
+  opacity: var(--pointer-glow-rim-opacity, 1);
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .halo,
+  .rim {
+    display: none;
+  }
+}

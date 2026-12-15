@@ -1,0 +1,232 @@
+.form {
+  --login-space: clamp(0.875rem, 3.5vmin, 1.5rem);
+  --login-small-text: clamp(0.75rem, 0.625rem + 0.5vmin, 0.875rem);
+}
+
+.iconBox {
+  inline-size: clamp(2.5rem, 7vmin, 3rem);
+  block-size: clamp(2.5rem, 7vmin, 3rem);
+}
+
+.icon {
+  inline-size: clamp(1.125rem, 3.5vmin, 1.375rem);
+  block-size: auto;
+}
+
+.title {
+  font-size: clamp(1rem, 0.875rem + 0.75vmin, 1.25rem);
+  line-height: 1.5;
+}
+
+.description {
+  margin-block-start: clamp(0.5rem, 2vmin, 0.75rem);
+  font-size: clamp(0.8125rem, 0.625rem + 0.65vmin, 1rem);
+  line-height: 1.6;
+}
+
+.field {
+  display: grid;
+  gap: clamp(0.875rem, 2.5vmin, 1.25rem);
+  margin-block-start: var(--login-space);
+  font-size: var(--login-small-text);
+}
+
+.label,
+.dateButton,
+.message,
+.action,
+.input::placeholder {
+  font-size: var(--login-small-text);
+  line-height: 1.6;
+}
+
+.input {
+  min-block-size: clamp(2.75rem, 7vmin, 3rem);
+  padding-inline: clamp(0.75rem, 2.5vmin, 1rem);
+  font-size: clamp(1rem, 0.96rem + 0.2vmin, 1.0625rem);
+}
+
+.actions {
+  margin-block-start: var(--login-space);
+  padding-block-start: var(--login-space);
+}
+
+.action {
+  min-block-size: clamp(2.75rem, 7vmin, 3rem);
+  max-inline-size: 100%;
+  padding-inline: clamp(0.75rem, 3vmin, 1.25rem);
+}
+
+.terms {
+  margin-top: 14px;
+  font-size: 10.5px;
+  line-height: 17px;
+  color: #808080;
+}
+
+.dialog:has([data-step]) {
+  --modal-width: 28.625rem;
+  --modal-padding: clamp(1rem, 5vmin, 1.75rem);
+  --modal-radius: clamp(1.25rem, 5vmin, 1.75rem);
+}
+
+.form[data-step] {
+  --login-space: 1.3125rem;
+  --login-small-text: clamp(0.75rem, 0.6875rem + 0.3vw, 0.8125rem);
+  --control-height: 2.625rem;
+  color: #1b1b1b;
+}
+
+[data-step] .iconBox {
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 13px;
+}
+
+[data-step] .icon {
+  inline-size: 18px;
+}
+
+[data-step] .title {
+  font-family: var(--font-persian);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.0625rem);
+}
+
+[data-step] .description {
+  font-size: var(--login-small-text);
+  line-height: 20px;
+  margin-top: 22px;
+  color: #808080;
+}
+
+[data-step] .field {
+  margin-top: 16px;
+  gap: 14px;
+}
+
+[data-step="register"] .field {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-step="register"] .field > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+[data-step] .label {
+  line-height: 19px;
+}
+
+[data-step] .input,
+[data-step] .action {
+  min-block-size: var(--control-height);
+  border-radius: 12px;
+}
+
+[data-step] .dateButton {
+  font-size: var(--login-small-text);
+}
+
+[data-step] input.input {
+  text-align: right;
+}
+
+[data-step] .input::placeholder,
+[data-step] .dateButton span {
+  color: #ccc;
+}
+
+[data-step] .input:focus-visible {
+  outline: 1px solid #ddd;
+  outline-offset: -1px;
+}
+
+[data-step] .action {
+  padding-inline: 18px;
+  gap: 6px;
+  box-shadow: none;
+}
+
+[data-step] .action[type="button"] {
+  background: #fafafa;
+  border-color: #e5e5e5;
+  color: #1b1b1b;
+}
+
+[data-step] .action[type="button"]:hover {
+  background: #f2f2f2;
+}
+
+[data-step] .action:disabled {
+  background: #fafafa;
+  color: #d6d6d6;
+  opacity: 1;
+}
+
+[data-step] .action[type="submit"]:enabled {
+  background: linear-gradient(155deg, #505050, #303030);
+  box-shadow: none;
+}
+
+@media (max-height: 620px) {
+  .dialog:has([data-step]) {
+    --modal-padding: 14px 18px;
+  }
+  .form[data-step] {
+    --login-space: 12px;
+  }
+  [data-step] .description,
+  [data-step] .field,
+  [data-step] .terms {
+    margin-top: 8px;
+  }
+  [data-step] .field {
+    gap: 8px;
+  }
+  [data-step] .label {
+    margin-bottom: 4px;
+  }
+  [data-step] .message {
+    margin-top: 2px;
+    line-height: 16px;
+  }
+}
+
+@media (max-height: 465px) and (min-width: 520px) {
+  .dialog:has([data-step="register"]) {
+    --modal-width: 38rem;
+  }
+  [data-step="register"] .field > :nth-child(n + 3) {
+    grid-column: auto;
+  }
+}
+
+@media (max-height: 420px) and (min-width: 520px) {
+  .dialog:has([data-step]) {
+    --modal-padding: 8px 16px;
+  }
+  .form[data-step] {
+    --login-space: 8px;
+  }
+  [data-step] .field > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 6px;
+    align-items: center;
+  }
+  [data-step] .label {
+    margin: 0;
+  }
+  [data-step] .message {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-height: 340px) and (min-width: 520px) {
+  .form[data-step="register"] {
+    --login-space: 4px;
+  }
+  [data-step="register"] .description,
+  [data-step="register"] .terms {
+    margin-top: 4px;
+  }
+}

@@ -1,0 +1,77 @@
+# pre-commit hooks for vista. Generated from insurance/repo-kit (templates/): change it there.
+# Install once:  sh scripts/repo/setup.sh
+# CI re-runs these hooks on EVERY commit, so skipping them (--no-verify, SKIP=...) only fails the pipeline.
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+minimum_pre_commit_version: "4.0.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-json
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: check-executables-have-shebangs
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: [--branch, master, --branch, stage, --branch, develop]
+
+  # JS/TS: eslint + prettier + tsc on the whole app before each push (npm run check).
+  # Needs `npm ci` once. Pre-push only: the CI pre-commit job has no Node; the node job in
+  # repo-kit (stacks/node.yml) runs the same checks plus the tests and the build.
+  - repo: local
+    hooks:
+      - id: npm-check
+        name: npm run check (eslint, prettier, tsc)
+        entry: npm run check
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+  # insurance rules (scripts/repo/, standard library only)
+  - repo: local
+    hooks:
+      - id: branch-name
+        name: branch name follows the git flow
+        entry: python scripts/repo/check_branch_name.py
+        language: python
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit, pre-push]
+
+      - id: no-suppressions
+        name: no inline noqa / type-ignore / nosec / eslint-disable / ts-ignore
+        entry: python scripts/repo/check_no_suppressions.py
+        language: python
+        types: [text]
+
+      - id: no-secrets
+        name: no secrets or real .env files
+        entry: python scripts/repo/check_secrets.py
+        language: python
+        types: [text]
+
+      - id: commit-msg
+        name: commit message, Assist-Level, GitLab issue
+        entry: python scripts/repo/check_commit_msg.py
+        language: python
+        stages: [commit-msg]
+
+      - id: push-commits
+        name: every pushed commit follows the rules
+        entry: python scripts/repo/check_commit_msg.py --pre-push
+        language: python
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

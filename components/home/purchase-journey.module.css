@@ -1,0 +1,181 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding-block: 40px 96px;
+}
+
+.section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 45% 45% at 85% 70%, var(--surface-muted), transparent 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.body {
+  position: relative;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 640;
+  margin-top: 24px;
+}
+
+.path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.path [data-journey-fill] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--journey-progress, 0));
+  opacity: clamp(0, calc(var(--journey-progress, 0) * 1000), 1);
+  filter: drop-shadow(0 0 3px rgb(var(--accent-rgb) / 20%));
+}
+
+.path [data-journey-marker] {
+  transition:
+    fill 180ms ease,
+    stroke 180ms ease,
+    filter 180ms ease;
+}
+.path [data-journey-marker][data-reached="true"] {
+  fill: var(--accent);
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 4px rgb(var(--accent-rgb) / 40%));
+}
+
+.step [data-journey-number] {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+.step[data-reached="true"] [data-journey-number] {
+  border-color: var(--accent);
+  background: var(--accent-strong);
+  color: white;
+  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / 10%);
+}
+.step h3 {
+  transition: color 180ms ease;
+}
+.step[data-reached="true"] h3 {
+  color: var(--accent-strong);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  position: absolute;
+  top: calc(var(--step-y) + 20px);
+  right: calc(100% - var(--step-x) - 16px);
+  width: clamp(230px, 25vw, 320px);
+}
+
+.step:last-child {
+  top: calc(var(--step-y) - 8px);
+  right: calc(100% - var(--step-x) + 8px);
+}
+
+.action {
+  display: flex;
+  justify-content: center;
+  margin-top: 96px;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .step {
+    width: 240px;
+  }
+  .step:last-child {
+    top: calc(var(--step-y) + 20px);
+  }
+  .action {
+    margin-top: 144px;
+  }
+}
+
+@media (max-width: 639px) {
+  .section {
+    padding-block: 24px 64px;
+  }
+  .section::before {
+    background-position: center;
+  }
+  .timeline {
+    aspect-ratio: auto;
+    margin-top: 36px;
+  }
+  .path {
+    display: none;
+  }
+  .steps {
+    display: grid;
+    gap: 32px;
+  }
+
+  .step {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    padding-inline-start: 56px;
+  }
+
+  .step:last-child {
+    top: auto;
+    right: auto;
+  }
+
+  .step::before,
+  .step::after {
+    position: absolute;
+    top: 20px;
+    right: 15px;
+    bottom: -52px;
+    width: 1px;
+    background: var(--border);
+    content: "";
+  }
+
+  .step::after {
+    background: var(--accent);
+    transform: scaleY(var(--journey-segment, 0));
+    transform-origin: top;
+  }
+  .step:last-child::before,
+  .step:last-child::after {
+    display: none;
+  }
+
+  .step [data-journey-number] {
+    position: absolute;
+    top: 4px;
+    right: -56px;
+  }
+
+  .action {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step [data-journey-number],
+  .step h3,
+  .path [data-journey-marker] {
+    transition: none;
+  }
+}

@@ -1,0 +1,222 @@
+.section {
+  padding-block: 64px 96px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 64px;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.intro {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+}
+
+.cardFrame {
+  --pointer-glow-radius: 32px;
+  --pointer-glow-rim-opacity: 0.6;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.cardFrame::before,
+.cardFrame::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.cardFrame::before {
+  inset: -120px 12% -32px;
+  background: radial-gradient(ellipse 42% 42% at 50% 40%, var(--hero-glow-soft), transparent 80%);
+  opacity: 0.7;
+  filter: blur(20px);
+}
+
+.cardFrame::after {
+  inset: -140px -24px -40px;
+  background-image:
+    linear-gradient(to right, var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 65% 70% at 50% 40%, #000, transparent 100%);
+  opacity: 0.6;
+}
+
+.card {
+  --scroll-progress: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: end;
+  gap: 24px;
+  min-height: 280px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  background: var(--surface);
+}
+
+.steps {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  text-align: start;
+}
+
+.illustration {
+  position: relative;
+  width: 200px;
+  height: 208px;
+  direction: ltr;
+}
+
+.blocks {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 4px;
+}
+
+.blocks > span {
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+.blocks > span:nth-child(1) {
+  grid-area: 1 / 1;
+}
+.blocks > span:nth-child(2) {
+  grid-area: 2 / 1;
+}
+.blocks > span:nth-child(3) {
+  grid-area: 2 / 2;
+}
+.blocks > span:nth-child(4) {
+  grid-area: 3 / 1;
+}
+.blocks > span:nth-child(5) {
+  grid-area: 3 / 2;
+}
+.blocks > span:nth-child(6) {
+  grid-area: 3 / 3;
+}
+
+.protection,
+.policy,
+.support,
+.scale {
+  position: absolute;
+}
+
+.protection {
+  top: 24px;
+  left: 34px;
+  color: var(--accent);
+  transform: rotate(16deg);
+}
+
+.policy {
+  top: 70px;
+  left: 70px;
+}
+.support {
+  top: 76px;
+  left: 142px;
+  transform: rotate(-15deg);
+}
+.scale {
+  top: 124px;
+  left: 116px;
+  color: var(--accent);
+  transform: rotate(20deg);
+}
+
+.protection {
+  translate: 0 calc((1 - var(--scroll-progress)) * 28px);
+  rotate: calc((1 - var(--scroll-progress)) * -16deg);
+}
+.policy {
+  translate: 0 calc((1 - var(--scroll-progress)) * 40px);
+}
+.support {
+  translate: calc((1 - var(--scroll-progress)) * -24px) calc((1 - var(--scroll-progress)) * 24px);
+  rotate: calc((1 - var(--scroll-progress)) * 15deg);
+}
+.scale {
+  translate: calc((1 - var(--scroll-progress)) * -20px) calc((1 - var(--scroll-progress)) * 28px);
+  rotate: calc((1 - var(--scroll-progress)) * -20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    --scroll-progress: 1 !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .layout {
+    gap: 32px;
+  }
+  .card {
+    grid-template-columns: minmax(0, 1fr) 176px;
+    gap: 16px;
+    padding: 28px;
+  }
+  .illustration {
+    transform: scale(0.88);
+    transform-origin: left bottom;
+    width: 176px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding-block: 40px 72px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+    max-width: 760px;
+  }
+  .intro {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 639px) {
+  .cardFrame {
+    --pointer-glow-radius: 24px;
+  }
+  .section {
+    padding-block: 24px 56px;
+  }
+  .layout {
+    gap: 48px;
+  }
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+  .cardFrame::after {
+    inset-inline: -16px;
+  }
+  .illustration {
+    margin-inline: auto;
+    height: 192px;
+  }
+}

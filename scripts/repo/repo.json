@@ -1,0 +1,8 @@
+{
+  "project": "vista",
+  "role": "frontend",
+  "gitlab_api": "http://172.24.16.71/api/v4",
+  "project_path": "insurance/vista",
+  "token_env": "INSURANCE_GITLAB_TOKEN",
+  "areas": []
+}

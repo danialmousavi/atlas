@@ -1,0 +1,32 @@
+.background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 86% 100% at 50% 0%,
+    var(--third-party-hero-glow) 0%,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+.background::before,
+.background::after {
+  position: absolute;
+  top: 0;
+  width: clamp(30px, 3vw, 46px);
+  height: min(78%, 620px);
+  border-inline: 1px solid rgb(255 255 255 / 80%);
+  background: rgb(255 255 255 / 48%);
+  box-shadow: 0 0 24px rgb(var(--accent-rgb) / 7%);
+  content: "";
+  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+.background::before {
+  right: 28%;
+}
+
+.background::after {
+  left: 28%;
+}

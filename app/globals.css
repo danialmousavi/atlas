@@ -1,0 +1,123 @@
+﻿@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* پس‌زمینه و متن */
+  --background: #ffffff;
+  --foreground: #0b1830;
+  --text-muted: #697386;
+  --text-heading: #004744;
+
+  /* سطوح و مرزها */
+  --surface: #ffffff;
+  --surface-glass: #ffffff33;
+  --surface-muted: #f8faff;
+  --surface-hover: #effffe;
+  --border: #e2e8f0;
+  --border-subtle: #edf2f9;
+  --divider: #cbd5e1;
+
+  /* برند و تعامل */
+  --accent: #00b2a9;
+  --accent-strong: #006b65;
+  --accent-text: #006b65;
+  --accent-rgb: 0 178 169;
+  --accent-strong-rgb: 0 107 101;
+  --selection: #ccf0ee;
+
+  /* گرادیان دکمهٔ اصلی با متن سفید */
+  --gradient-start: #242424;
+  --gradient-middle: #050505;
+  --gradient-end: #000000;
+
+  /* هیرو، فرم و تصویرسازی */
+  --hero-grid: #ccf0ee;
+  --hero-glow: #66d1cb;
+  --hero-glow-soft: #99e0dd;
+  --hero-glow-fade: #effffe;
+  --third-party-hero-glow: #00b2a91a;
+  --form-glow: #effffe;
+  --shadow-rgb: 0 36 34;
+  --artwork-hue-shift: 65deg;
+
+  /* پیام اطلاع‌رسانی */
+  --info-background: #effffe;
+  --info-border: #ccf0ee;
+  --info-text: #006b65;
+
+  /* نشان، خطا و تخفیف */
+  --orange: #b20009;
+  --orange-soft: #fff0f1;
+  --danger: #c2413b;
+  --discount-text: #ff565d;
+  --discount-background: #fff1f2;
+  --discount-border: #ffb4ba;
+
+  /* لیست پیشنهادهای بیمه */
+  --offer-selected: #effffe;
+  --price-original: #94a3b8;
+
+  /* چیدمان و تایپوگرافی */
+  --container-max-width: 1440px;
+  --header-height: 104px;
+  --font-persian: var(--font-iranyekan), Tahoma, Arial, sans-serif;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--foreground);
+  --color-muted: var(--text-muted);
+  --color-heading: var(--text-heading);
+  --color-orange: var(--orange);
+  --color-orange-soft: var(--orange-soft);
+  --color-surface: var(--surface);
+  --color-surface-glass: var(--surface-glass);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-line-subtle: var(--border-subtle);
+  --color-divider: var(--divider);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-persian);
+  --font-heading: var(--font-modam), var(--font-persian);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-persian);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 80px;
+  }
+}
+
+.button-primary {
+  background: linear-gradient(
+    180deg,
+    var(--gradient-start) 0%,
+    var(--gradient-middle) 50%,
+    var(--gradient-end) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 38%),
+    inset 0 -1px 0 rgb(255 255 255 / 8%),
+    0 8px 18px rgb(0 0 0 / 14%);
+}
+.button-primary:hover {
+  filter: brightness(1.12);
+}
+::selection {
+  background: var(--selection);
+  color: var(--foreground);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-custom-cursor="true"],
+  html[data-custom-cursor="true"] * {
+    cursor: none !important;
+  }
+}

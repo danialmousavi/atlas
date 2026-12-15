@@ -1,0 +1,135 @@
+.dataField {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dataField > span {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dataField > strong {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-muted);
+  padding: 8px 14px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.dataField input,
+.dataField textarea {
+  width: 100%;
+  min-height: 38px;
+  resize: vertical;
+  border: 1px solid var(--accent);
+  border-radius: 11px;
+  outline: none;
+  background: var(--surface);
+  padding: 8px 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.dataField textarea {
+  min-height: 80px;
+}
+.dataField input:focus,
+.dataField textarea:focus {
+  box-shadow: 0 0 0 3px rgb(10 183 177 / 14%);
+}
+.dataField small {
+  color: #dc2626;
+  font-size: 11px;
+}
+.invalidField input,
+.invalidField textarea {
+  border-color: #dc2626;
+}
+
+.activeStatus,
+.pendingStatus {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.activeStatus {
+  background: #edf9e9;
+  color: #64a852;
+}
+.pendingStatus {
+  background: #fff5e9;
+  color: #dc7c15;
+}
+
+.policyCard {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface-muted);
+  padding: 15px 18px;
+}
+
+.policyCard header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.policyCard h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.policyCard h2 svg {
+  width: 19px;
+  height: 19px;
+}
+
+.policyCard dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 13px;
+  margin: 0;
+}
+
+.policyCard dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.policyCard dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.policyCard dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .policyCard {
+    padding: 14px;
+  }
+}

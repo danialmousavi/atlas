@@ -1,0 +1,120 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.divider {
+  color: var(--divider);
+}
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: 12px 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.trigger:hover,
+.wrapper:focus-within .trigger {
+  color: var(--ink);
+}
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.panel {
+  position: fixed;
+  z-index: 60;
+  top: calc(var(--header-height) - 2px);
+  left: 50%;
+  width: min(1080px, calc(100vw - 32px));
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  border: 1px solid #cce7e3;
+  border-radius: 0 0 22px 22px;
+  background: linear-gradient(108deg, #ecfbf9 0%, #fff 45%, #fff 100%);
+  box-shadow: 0 20px 34px rgb(0 107 99 / 13%);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 160ms ease;
+}
+.open .panel {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  padding: 30px 42px 34px;
+}
+.category {
+  min-width: 0;
+  text-align: right;
+}
+.category h2 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  color: var(--accent-strong);
+  direction: rtl;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 700;
+}
+.category ul {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.category li {
+  min-width: 0;
+  color: #374151;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.category li span {
+  cursor: default;
+}
+.category li a {
+  display: inline-flex;
+  border-radius: 5px;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+.category li a:hover,
+.category li a:focus-visible {
+  color: var(--accent-strong);
+  background: rgb(255 255 255 / 70%);
+  outline: none;
+}
+@media (max-width: 1100px) {
+  .panel {
+    width: min(920px, calc(100vw - 32px));
+  }
+  .categoryGrid {
+    gap: 20px;
+    padding-inline: 25px;
+  }
+}

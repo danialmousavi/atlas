@@ -1,0 +1,375 @@
+.checkout {
+  --foreground: #1b1b1b;
+  --text-muted: #777;
+  --border: #e2e2e2;
+  --surface-muted: #f8f8f8;
+  --surface-hover: #f2f2f2;
+  --checkout-active: #00b2a9;
+  width: min(1200px, 100% - clamp(32px, 8vw, 100px));
+  min-height: calc(100svh - var(--header-height));
+  padding: 22px 0 clamp(80px, 15vw, 180px);
+  color: var(--foreground);
+  font-size: clamp(13px, 1.15vw, 14px);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 540px);
+  margin: 0 auto clamp(22px, 3vw, 30px);
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 12px;
+  font-size: clamp(12px, 1.3vw, 16px);
+  text-align: center;
+}
+
+.steps li:not(:first-child)::before {
+  position: absolute;
+  top: 23px;
+  inset-inline-start: -24%;
+  width: 48%;
+  height: 1px;
+  background: var(--border);
+  content: "";
+}
+
+.steps .stepIcon {
+  position: relative;
+  z-index: 1;
+  border-radius: 14px;
+}
+
+.steps [data-reached="true"] {
+  color: #00857e;
+}
+
+.steps [data-reached="true"]::before,
+.steps [data-reached="true"] .stepIcon {
+  background: var(--checkout-active);
+}
+
+.stepIcon img {
+  filter: brightness(0);
+}
+
+.steps [data-reached="true"] .stepIcon img {
+  filter: brightness(0) invert(1);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(248px, 290px);
+  align-items: start;
+  gap: 16px;
+}
+
+.layout[data-reverse="true"] {
+  grid-template-columns: minmax(250px, 390px) minmax(0, 1fr);
+}
+
+.layout[data-reverse="true"] .main {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.layout[data-reverse="true"] .sidebar {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.main,
+.sidebar {
+  min-width: 0;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: clamp(20px, 2.4vw, 25px);
+  background: var(--surface);
+}
+
+.panelHeading,
+.items > div,
+.payable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.panelHeading {
+  min-height: 46px;
+  flex-wrap: wrap;
+}
+
+.panelHeading h2,
+.provider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 650;
+}
+
+.provider {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary .provider + .items {
+  margin-block-start: 22px;
+}
+
+.items {
+  display: grid;
+  gap: 14px;
+}
+
+.items dt,
+.muted,
+.actionNote {
+  color: var(--text-muted);
+}
+
+.items dd {
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.summary .items > div {
+  align-items: start;
+  min-height: 30px;
+}
+
+.details {
+  margin-block: 18px -42px;
+}
+
+.details summary {
+  display: flex;
+  width: fit-content;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface-muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details[open] {
+  margin-bottom: 0;
+}
+
+.details .items {
+  margin-top: 16px;
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  margin-top: -3px;
+  transform: rotate(45deg);
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+.details[open] .chevron {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.details[open] .detailsIcon {
+  transform: rotate(180deg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.actions[data-single="true"] {
+  display: grid;
+  gap: 16px;
+}
+
+.actions button {
+  min-height: 48px;
+  border-radius: 14px;
+}
+
+.actions .primary {
+  background: radial-gradient(ellipse at 50% 0%, #555, #303030 85%);
+  box-shadow: none;
+}
+
+.actionNote {
+  flex: 1 1 180px;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.field,
+.dateGroup {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.control {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+
+.control[dir="ltr"]::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+
+select.control {
+  appearance: none;
+  padding-inline-end: 28px;
+  background-image:
+    linear-gradient(45deg, transparent 46%, #777 54%),
+    linear-gradient(135deg, #777 46%, transparent 54%);
+  background-position:
+    left 16px center,
+    left 12px center;
+  background-size: 4px 5px;
+  background-repeat: no-repeat;
+}
+
+.checkout[data-select-icon="true"] select.control {
+  background-image: var(--checkout-select-icon);
+  background-position: left 8px center;
+  background-size: 20px 38px;
+}
+
+.control::placeholder,
+select.control:invalid {
+  color: #777;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.dateGroup legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.dateGroup > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 4px;
+}
+
+.panelBody {
+  margin-top: 14px;
+}
+
+.muted {
+  margin-top: 8px;
+  line-height: 1.85;
+}
+
+.paymentMethod {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.paymentMethod input {
+  accent-color: #333;
+}
+
+.paymentMethod small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-muted);
+}
+
+.discount {
+  display: flex;
+  width: min(100%, 395px);
+  align-items: center;
+  gap: 6px;
+}
+
+.discount > label {
+  flex: 1;
+}
+
+.discount button {
+  min-height: 48px;
+  border-radius: 14px;
+}
+
+.panelHeading + .items {
+  margin-top: 8px;
+}
+
+.payable {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.checkout :is(button, input, select, a, summary):focus-visible {
+  outline: 2px solid #00857e;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .layout,
+  .layout[data-reverse="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layout[data-reverse="true"] :is(.main, .sidebar) {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
