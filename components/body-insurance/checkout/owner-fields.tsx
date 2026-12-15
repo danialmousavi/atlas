@@ -94,8 +94,7 @@ export function OwnerPersonal() {
           hint="شماره موبایل باید به نام صاحب خودرو باشد."
         />
         <CheckoutBirthDate
-          calendar="gregorian"
-          numericMonth
+          calendar="jalali"
           value={values.birthDate}
           onChange={(value) => void setFieldValue("birthDate", value)}
         />

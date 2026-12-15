@@ -19,6 +19,7 @@ export interface FaqSectionProps {
   items: readonly FaqItem[];
   icon?: ReactNode;
   initialOpenId?: string | null;
+  standalone?: boolean;
   className?: string;
 }
 
@@ -67,6 +68,7 @@ export function FaqSection({
   items,
   icon,
   initialOpenId,
+  standalone,
   className,
 }: FaqSectionProps) {
   const generatedId = useId().replace(/:/g, "");
@@ -77,17 +79,20 @@ export function FaqSection({
 
   if (!items.length) return null;
 
+  const Title = standalone ? "h1" : "h2";
+  const QuestionHeading = standalone ? "h2" : "h3";
   return (
     <Container
       as="section"
       id={sectionId}
       className={cn(styles.section, className)}
+      data-standalone={standalone}
       aria-labelledby={`${sectionId}-title`}
       dir="rtl"
     >
       <div className={styles.heading}>
         {icon !== false && <IconBox aria-hidden="true">{icon ?? <DefaultFaqIcon />}</IconBox>}
-        <h2 id={`${sectionId}-title`}>{title}</h2>
+        <Title id={`${sectionId}-title`}>{title}</Title>
         {description && <p className="text-sm leading-7 text-muted sm:text-base">{description}</p>}
       </div>
 
@@ -99,7 +104,7 @@ export function FaqSection({
 
           return (
             <div key={item.id} className={styles.item}>
-              <h3>
+              <QuestionHeading>
                 <button
                   id={questionId}
                   type="button"
@@ -113,7 +118,7 @@ export function FaqSection({
                     <ChevronIcon />
                   </span>
                 </button>
-              </h3>
+              </QuestionHeading>
               <div
                 id={answerId}
                 aria-labelledby={questionId}

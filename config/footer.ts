@@ -1,4 +1,5 @@
 import { assets } from "./assets";
+import { informationRoutes } from "./site-information";
 import type { FooterProps } from "@/components/layout/Footer/footer";
 
 export const footerContent = {
@@ -20,7 +21,7 @@ export const footerContent = {
       id: "company",
       title: "دات‌وان بیمه",
       links: [
-        { id: "about", label: "درباره ما" },
+        { id: "about", label: "درباره ما", href: informationRoutes.about },
         { id: "academy", label: "آکادمی بیمه", href: "/#academy" },
         { id: "contact", label: "تماس با ما" },
       ],
@@ -30,8 +31,8 @@ export const footerContent = {
       title: "پشتیبانی",
       links: [
         { id: "tracking", label: "پیگیری سفارش", href: "/user-dashboard/orders" },
-        { id: "faq", label: "سوالات متداول", href: "/third-party-insurance#third-party-faq" },
-        { id: "terms", label: "قوانین و مقررات" },
+        { id: "faq", label: "سؤالات متداول", href: informationRoutes.faq },
+        { id: "terms", label: "قوانین و مقررات", href: informationRoutes.terms },
       ],
     },
   ],

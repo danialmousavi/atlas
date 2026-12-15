@@ -1,16 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { dashboardNavigation, dashboardUserPreview } from "@/config/dashboard";
-import { selectDemoSession } from "@/store/features/auth/auth-slice";
-import { useAppSelector } from "@/store/hooks";
+import { endDemoSession, selectDemoSession } from "@/store/features/auth/auth-slice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { DashboardIcon } from "./dashboard-icons";
 import styles from "./dashboard-layout.module.css";
 
 export function DashboardSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const dispatch = useAppDispatch();
   const account = useAppSelector(selectDemoSession);
+
+  /** End the current session and return to the site home. */
+  function signOut() {
+    dispatch(endDemoSession());
+    router.replace("/");
+  }
 
   return (
     <aside className={styles.sidebar} aria-label="منوی حساب کاربری">
@@ -33,6 +41,15 @@ export function DashboardSidebar() {
             </Link>
           );
         })}
+        {account && (
+          <button
+            type="button"
+            className={`${styles.navigationLink} ${styles.signOut}`}
+            onClick={signOut}
+          >
+            خروج از حساب
+          </button>
+        )}
       </nav>
     </aside>
   );

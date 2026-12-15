@@ -6,6 +6,14 @@ import { LoginButton } from "@/components/auth/login-button";
 import { AssetImage } from "@/components/ui/asset-image";
 import { navigationItems } from "@/config/navigation";
 import { assets } from "@/config/assets";
+import { informationRoutes } from "@/config/site-information";
+
+const transparentPaths: ReadonlySet<string> = new Set([
+  "/third-party-insurance",
+  "/travel-insurance",
+  "/body-insurance",
+  ...Object.values(informationRoutes),
+]);
 
 /** Shared site header; the active item follows client navigation between pages. */
 export function SiteHeader() {
@@ -16,11 +24,7 @@ export function SiteHeader() {
       logo={{ src: assets.logo, alt: "بیمه، صفحه اصلی" }}
       items={navigationItems}
       activeHref={pathname}
-      transparent={
-        pathname === "/third-party-insurance" ||
-        pathname === "/travel-insurance" ||
-        pathname === "/body-insurance"
-      }
+      transparent={transparentPaths.has(pathname)}
       action={
         <LoginButton
           icon={

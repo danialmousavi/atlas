@@ -1,4 +1,6 @@
+import { isValidJalaaliDate } from "jalaali-js";
 import { z } from "zod";
+import { daysIn, todayIn } from "@/lib/checkout-birth-date";
 import { asciiDigits } from "../auth/digits";
 
 const requiredText = z.string().trim().min(1);
@@ -23,11 +25,16 @@ export const ownerSchema = z.object({
   nationalId: digits(/^\d{10}$/),
   mobile: digits(/^09\d{9}$/),
   birthDate: z.object({
-    gregorian: z.object({
-      year: z.number().positive(),
-      month: z.number().positive(),
-      day: z.number().positive(),
-    }),
+    jalali: z
+      .object({ year: z.number().int(), month: z.number().int(), day: z.number().int() })
+      .refine(
+        ({ year, month, day }) =>
+          year > 0 &&
+          year <= todayIn("jalali").year &&
+          isValidJalaaliDate(year, month, day) &&
+          day <= daysIn("jalali", year, month),
+        "تاریخ تولد شمسی معتبر وارد کنید.",
+      ),
   }),
   province: requiredText,
   city: requiredText,
